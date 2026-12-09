@@ -108,8 +108,9 @@ elif page == "Image Inspection":
     st.subheader("Inspect a product image")
     mode = st.radio("Source", ["Choose a test image (pre-computed evidence)", "Upload a new image (live inference)"], horizontal=True)
     if mode.startswith("Upload"):
-        st.caption("Runs the saved YOLOv8n-seg and ResNet-18 models on your image (CPU). Best results on images similar to MVTec AD bottle, carpet, hazelnut, metal_nut or screw.")
+        st.caption("Specialist models (YOLOv8n-seg + ResNet-18, validated) are used for the 5 trained MVTec products; any other product is screened by a general zero-shot model (CLIP). Both run on CPU.")
         up = st.file_uploader("PNG / JPG (max 20 MB)", type=["png", "jpg", "jpeg"])
+        obj_name = st.text_input("Product name (optional – helps the general screener, e.g. 'water bottle', 'phone screen', 'bolt')").strip()
         if up:
             arr = cv2.imdecode(np.frombuffer(up.read(), np.uint8), cv2.IMREAD_COLOR)
             if arr is None: st.error("Could not read this file as an image. Please upload a valid PNG/JPG."); st.stop()
@@ -120,6 +121,40 @@ elif page == "Image Inspection":
                     out = predict(cv2.cvtColor(arr, cv2.COLOR_BGR2RGB), *models_)
             except Exception as e:
                 st.error(f"Live inference unavailable ({type(e).__name__}: {e}). Install requirements.txt (torch, ultralytics, grad-cam)."); st.stop()
+            if out["out_of_scope"]:
+                try:
+                    from src.general_screen import GeneralScreener
+                    with st.spinner("Not one of the 5 trained products – running general zero-shot screening (CLIP)…"):
+                        gs = st.cache_resource(GeneralScreener)().screen(cv2.cvtColor(arr, cv2.COLOR_BGR2RGB), obj_name or None)
+                except Exception as e:
+                    st.error(f"General screening unavailable ({type(e).__name__}: {e}). Install open_clip_torch."); st.stop()
+                cal = gs["calib"]; wm = jload("general/web_metrics.json")
+                col = {"NORMAL": "#2e7d32", "DEFECTIVE": "#c62828", "UNCERTAIN": "#ef6c00"}[gs["decision"]]
+                conf_txt = "" if gs["object_conf"] is None else f" ({100 * gs['object_conf']:.0f}% sure)"
+                why = {"NORMAL": "No visible damage detected.", "DEFECTIVE": "Visible damage detected – see heat-map for where.",
+                       "UNCERTAIN": "Score is close to the threshold – human check recommended."}[gs["decision"]]
+                st.markdown(f'<div style="background:{col};color:#fff;border-radius:12px;padding:14px 18px;margin:8px 0"><div style="font-size:.8rem;opacity:.85">DECISION · GENERAL SCREENING (zero-shot)</div>'
+                            f'<div style="font-size:1.7rem;font-weight:800">{gs["decision"]}</div><div>{why} Product recognised as <b>{html.escape(gs["object"])}</b>'
+                            f'{conf_txt}.</div></div>', unsafe_allow_html=True)
+                c1, c2 = st.columns(2)
+                c1.image(cv2.resize(cv2.cvtColor(arr, cv2.COLOR_BGR2RGB), (640, 640)), caption="Original", width="stretch")
+                c2.image(gs["overlay"], caption="Damage heat-map (CLIP window scores)", width="stretch")
+                k = st.columns(3)
+                kpi(k[0], "Damage score", f"{gs['score']:.2f}", f"threshold {gs['threshold']:.2f} ± {gs['band']:.2f}")
+                kpi(k[1], "Product", gs["object"], "typed by you" if gs["object_conf"] is None else "auto-recognised")
+                kpi(k[2], "Most suspicious point", f"x {gs['peak_xy'][0]}, y {gs['peak_xy'][1]}", "px at 640×640")
+                st.info("This product is outside the 5 MVTec products the specialist models were trained on (bottle, carpet, hazelnut, metal_nut, screw "
+                        f"photographed under studio conditions; similarity distance {out['ood_distance']:.3f} > {out['ood_threshold']:.3f}). "
+                        "It was screened by a general vision-language model (CLIP ViT-B/32, not fine-tuned).")
+                with st.expander("How reliable is general screening? (measured, not assumed)"):
+                    st.markdown(f"- Threshold calibrated on **{cal.get('calib_n','?')} images of 10 MVTec products the specialist models never saw** "
+                                f"(AUROC {cal.get('calib_auroc',float('nan')):.2f}; subtle industrial defects are hard for zero-shot models).")
+                    if wm: st.markdown(f"- Tested on **{wm['n']} real web photos** (visually verified): AUROC **{wm['auroc']:.2f}**; "
+                                       f"normal items: {wm['confusion'].get('normal',{}).get('NORMAL',0)} accepted, {wm['confusion'].get('normal',{}).get('DEFECTIVE',0)} wrongly rejected; "
+                                       f"defective items: {wm['confusion'].get('defective',{}).get('DEFECTIVE',0)} caught, {wm['confusion'].get('defective',{}).get('NORMAL',0)} missed, "
+                                       f"{wm['n_uncertain']} uncertain overall.")
+                    st.markdown("- Typing the product name usually helps. Use it as a screening aid; a production deployment needs a model trained on that product.")
+                st.stop()
             c1, c2, c3 = st.columns(3)
             c1.image(out["image"], caption="Original (640×640)", width="stretch")
             c2.image(out["annotated"], caption="YOLO defect mask (red) + boxes (yellow)", width="stretch")

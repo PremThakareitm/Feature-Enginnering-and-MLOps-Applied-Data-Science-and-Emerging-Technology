@@ -14,6 +14,8 @@ A product is rejected if either image model finds a defect. In the test (117 new
 
 **For newly uploaded photos** the system gives one of four answers: **NORMAL**, **DEFECTIVE** (only when it can show where the defect is), **NEEDS REVIEW** (it is suspicious but cannot point to a defect – a person checks; this happens mainly for screws), or **OUT OF SCOPE** (it does not recognise the product, e.g. a screwdriver, and refuses to judge). On 200 good parts it had never seen, it accepted 82 %, sent 16 % (screws) to review and wrongly rejected 1.5 %.
 
+**For any other product** (e.g. a water bottle or a phone photo from the web) the app no longer just refuses: a general-purpose AI that understands images and words screens it for visible damage and shows where. It is less accurate than the trained models (on 58 real web photos it rejected no good item and caught 18 of 31 damaged ones, with 7 marked uncertain), so treat it as a first look, not a verdict.
+
 ## How the explanations help auditors
 - Each decision comes with a downloadable **audit report**: photo, outline, heat-map, machine readings, the readings that mattered most, the consistency verdict and a recommendation.
 - When photo and machine evidence **agree** (26 test cases – all of them correct), the decision can be accepted with confidence.

@@ -1,0 +1,59 @@
+file,label,object,score,decision
+defective__broken_glass_bottle__3.jpg,1,glass bottle,0.8415366411209106,DEFECTIVE
+defective__broken_glass_bottle__5.jpg,1,glass bottle,0.7125127911567688,UNCERTAIN
+defective__cracked_glass__0.jpg,1,glass,0.2847907841205597,NORMAL
+defective__cracked_glass__1.jpg,1,metal sheet,0.6431668996810913,NORMAL
+defective__cracked_glass__2.jpg,1,smartphone,0.5686787962913513,NORMAL
+defective__cracked_glass__5.jpg,1,glass,0.9214261174201965,DEFECTIVE
+defective__rusty_screw__0.jpg,1,door,0.8221558928489685,DEFECTIVE
+defective__rusty_screw__1.jpg,1,gear,0.9164769649505615,DEFECTIVE
+defective__rusty_screw__2.jpg,1,bolt,0.9383364915847778,DEFECTIVE
+defective__rusty_screw__4.jpg,1,hammer,0.8479200601577759,DEFECTIVE
+defective__rusty_screw__5.jpg,1,pipe,0.871059000492096,DEFECTIVE
+defective__rusty_bolt__0.jpg,1,metal sheet,0.6052819490432739,NORMAL
+defective__rusty_bolt__1.jpg,1,bolt,0.8328779935836792,DEFECTIVE
+defective__rusty_bolt__2.jpg,1,pipe,0.8646894097328186,DEFECTIVE
+defective__rusty_bolt__4.jpg,1,cable,0.6502295732498169,NORMAL
+defective__dented_can__3.jpg,1,can,0.8542339205741882,DEFECTIVE
+defective__broken_plate__1.jpg,1,plate,0.2896231710910797,NORMAL
+defective__broken_plate__3.jpg,1,table,0.830939531326294,DEFECTIVE
+defective__broken_plate__5.jpg,1,plate,0.35449111461639404,NORMAL
+defective__cracked_smartphone_screen__2.jpg,1,phone screen,0.5570430159568787,NORMAL
+defective__cracked_smartphone_screen__3.jpg,1,phone screen,0.7579413652420044,DEFECTIVE
+defective__cracked_smartphone_screen__4.jpg,1,phone screen,0.7259557247161865,UNCERTAIN
+defective__cracked_smartphone_screen__5.jpg,1,phone screen,0.701358437538147,UNCERTAIN
+defective__rotten_apple__3.jpg,1,apple,0.8262235522270203,DEFECTIVE
+defective__rotten_apple__4.jpg,1,vegetable,0.9212369918823242,DEFECTIVE
+defective__torn_fabric__2.jpg,1,textile,0.4216248691082001,NORMAL
+defective__torn_fabric__4.jpg,1,textile,0.8814035058021545,DEFECTIVE
+defective__corroded_metal__1.jpg,1,wall,0.9328124523162842,DEFECTIVE
+defective__corroded_metal__2.jpg,1,wall,0.9284026622772217,DEFECTIVE
+defective__corroded_metal__5.jpg,1,wrench,0.8897505402565002,DEFECTIVE
+normal__screw_hardware__4.jpg,1,hammer,0.7304081916809082,UNCERTAIN
+defective__cracked_smartphone_screen__0.jpg,0,smartphone,0.3850354254245758,NORMAL
+normal__stainless_steel_water_bottle__0.jpg,0,water bottle,0.38501283526420593,NORMAL
+normal__stainless_steel_water_bottle__1.jpg,0,water bottle,0.12112219631671906,NORMAL
+normal__stainless_steel_water_bottle__2.jpg,0,can,0.625440776348114,NORMAL
+normal__stainless_steel_water_bottle__3.jpg,0,water bottle,0.07692060619592667,NORMAL
+normal__stainless_steel_water_bottle__4.jpg,0,water bottle,0.08727321028709412,NORMAL
+normal__stainless_steel_water_bottle__5.jpg,0,water bottle,0.1313135027885437,NORMAL
+normal__glass_bottle__1.jpg,0,glass bottle,0.4523006081581116,NORMAL
+normal__glass_bottle__2.jpg,0,glass bottle,0.6151262521743774,NORMAL
+normal__screw_hardware__1.jpg,0,screw,0.2864896357059479,NORMAL
+normal__screw_hardware__2.jpg,0,screw,0.4215848445892334,NORMAL
+normal__hex_nut__3.jpg,0,ring,0.6129881739616394,NORMAL
+normal__hex_nut__4.jpg,0,gear,0.7322351932525635,UNCERTAIN
+normal__carpet_texture__0.jpg,0,carpet,0.1418887823820114,NORMAL
+normal__carpet_texture__2.jpg,0,carpet,0.6129193305969238,NORMAL
+normal__carpet_texture__4.jpg,0,carpet,0.5857922434806824,NORMAL
+normal__carpet_texture__5.jpg,0,carpet,0.6030692458152771,NORMAL
+normal__apple_fruit__0.jpg,0,apple,0.6905085444450378,UNCERTAIN
+normal__coffee_mug__0.jpg,0,mug,0.6734585165977478,UNCERTAIN
+normal__coffee_mug__1.jpg,0,mug,0.506198525428772,NORMAL
+normal__coffee_mug__2.jpg,0,cup,0.3538933992385864,NORMAL
+normal__coffee_mug__4.jpg,0,mug,0.320082426071167,NORMAL
+normal__coffee_mug__5.jpg,0,mug,0.5444172620773315,NORMAL
+normal__new_smartphone__1.jpg,0,smartphone,0.3034035563468933,NORMAL
+normal__new_smartphone__3.jpg,0,smartphone,0.3136385679244995,NORMAL
+normal__new_smartphone__4.jpg,0,tablet,0.3270542621612549,NORMAL
+normal__new_smartphone__5.jpg,0,phone screen,0.5418790578842163,NORMAL

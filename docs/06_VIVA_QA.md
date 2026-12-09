@@ -46,4 +46,6 @@
 
 **24. Why not just retrain the classifier?** We did (v2, +920 good images, rotation augmentation); it still rejected all unseen good screws – the defects are too small for a whole-image classifier at this resolution. Negative results are reported.
 
+**25. What happens for products you never trained on?** They go to a zero-shot CLIP screener (prompt ensembles + sliding-window heat-map), calibrated on 10 unseen MVTec categories (AUROC 0.63) and tested on 58 verified web photos (AUROC 0.87, 0 good items rejected). It is a screening aid; the trained models stay the validated path.
+
 **22. How is user trust measured?** A 4-item, 1–5 Likert survey inside the dashboard (understandability, usefulness, confidence, reliability), analysed with mean, std and Cronbach's α. Only real responses are reported.

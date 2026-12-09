@@ -1,0 +1,18 @@
+{
+  "n": 58,
+  "auroc": 0.8721624850657109,
+  "n_uncertain": 7,
+  "accuracy_on_decided": 0.8235294117647058,
+  "confusion": {
+    "defective": {
+      "DEFECTIVE": 18,
+      "NORMAL": 9,
+      "UNCERTAIN": 4
+    },
+    "normal": {
+      "DEFECTIVE": 0,
+      "NORMAL": 24,
+      "UNCERTAIN": 3
+    }
+  }
+}

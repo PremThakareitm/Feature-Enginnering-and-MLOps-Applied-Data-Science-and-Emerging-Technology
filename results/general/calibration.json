@@ -1,0 +1,31 @@
+{
+  "threshold": 0.705,
+  "uncertain_band": 0.05,
+  "calib_n": 240,
+  "calib_auroc": 0.6320833333333333,
+  "calib_balanced_acc": 0.6291666666666667,
+  "per_category_auroc": {
+    "cable": 0.7916666666666666,
+    "capsule": 0.5625000000000001,
+    "grid": 0.8194444444444444,
+    "leather": 0.8958333333333333,
+    "pill": 0.375,
+    "tile": 0.9930555555555555,
+    "toothbrush": 0.47916666666666663,
+    "transistor": 0.3472222222222222,
+    "wood": 1.0,
+    "zipper": 0.6597222222222222
+  },
+  "auto_named_as": {
+    "cable": "nut",
+    "capsule": "pill",
+    "grid": "mesh",
+    "leather": "leather",
+    "pill": "egg",
+    "tile": "carpet",
+    "toothbrush": "toothbrush",
+    "transistor": "transistor",
+    "wood": "wood",
+    "zipper": "zipper"
+  }
+}

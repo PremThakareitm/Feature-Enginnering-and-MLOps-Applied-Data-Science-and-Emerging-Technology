@@ -24,6 +24,7 @@ agree, and sorts every error into a failure taxonomy. Results are shown in a Str
 | AI4I 2020 (real) | Random Forest F1 0.906 · ROC-AUC 0.990 |
 | **Explanation consistency** | **76.5 %** (26 agree · 8 conflict · 83 inconclusive) |
 | Live uploads (200 unseen good parts) | 82 % accepted · 16 % needs review (screws) · 1.5 % rejected · out-of-scope gate AUROC 1.00 |
+| General zero-shot screening (other products) | real web photos AUROC 0.87 · 0/27 normal items rejected · 18/31 defects caught |
 | Failures (primary) | background bias 42 · uncertain 31 · missed defect 9 · conflict 8 · false rejection 2 · false acceptance 0 |
 
 ## Deliverables

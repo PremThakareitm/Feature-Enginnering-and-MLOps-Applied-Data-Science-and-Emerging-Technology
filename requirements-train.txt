@@ -18,3 +18,4 @@ torchvision>=0.18
 ultralytics>=8.4        # 8.3.x fails with numpy 2.x (np.trapz removed)
 grad-cam>=1.5
 segment-anything @ git+https://github.com/facebookresearch/segment-anything.git
+open_clip_torch>=2.24

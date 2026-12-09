@@ -94,3 +94,16 @@ First attempt used the fine-tuned classifier's own features: AUROC 0.91, only 35
 | Test split – 31 good | 29 | 2 | 0 | 0 |
 | Test split – 86 defective | **0 (no defect auto-accepted)** | 9 | 76 | 1 |
 False rejection of good parts drops from 17.5 % to 1.5 % with no defective part auto-accepted. Cost: 16 % of good parts (screws) need a human look – the honest consequence of the validated screw shortcut.
+
+## 10. General zero-shot screening for products outside the training set
+**Problem found:** with the out-of-scope gate, almost every web photo (e.g. a steel water bottle – MVTec's "bottle" is a brown glass bottle shot from above) was refused as OUT OF SCOPE. That is correct for the specialist models, but unhelpful.
+**Fix:** out-of-scope images are now screened by a general vision-language model (`src/general_screen.py`, CLIP ViT-B/32 OpenAI weights, not fine-tuned), WinCLIP-style: automatic product naming from a 70-word vocabulary (or the user's typed name), prompt-ensemble anomaly score ("flawless X" vs "damaged / cracked / scratched / rusty … X") and a sliding-window heat-map.
+**Calibration (not on test data):** threshold 0.705 (± 0.05 uncertain band) = best balanced accuracy on 240 images of the 10 MVTec categories the specialist models never saw. Image-level AUROC there **0.63** (wood 1.00, tile 0.99, leather 0.90; pill 0.38, transistor 0.35) – subtle industrial defects are hard for zero-shot models.
+**Test on real web photos** (Openverse / Wikimedia Commons, CC-licensed, 113 downloaded, 58 kept after visual verification, list in `data/web_test/labels.csv`):
+
+| | NORMAL | UNCERTAIN | DEFECTIVE |
+|---|---|---|---|
+| 27 normal items (bottles, screws, nuts, carpets, mugs, phones, apple) | **24** | 3 | **0** |
+| 31 defective items (broken glass/plates, cracked screens, rust, dents, rot, tears, corrosion) | 9 | 4 | **18** |
+AUROC **0.87**; accuracy on decided cases 82 %. No normal web item is rejected; misses are hairline cracks and flat close-ups of broken plates, or images where the product was mis-named (typing the name helps).
+**Position:** a screening aid with measured, lower accuracy – the specialist (trained) path remains the validated one; any new product line needs its own training data.
