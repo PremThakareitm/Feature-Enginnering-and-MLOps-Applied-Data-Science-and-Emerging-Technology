@@ -1,0 +1,48 @@
+{
+  "classifier": "resnet18_best.pt",
+  "n": 200,
+  "decisions": {
+    "NORMAL": 164,
+    "NEEDS REVIEW": 32,
+    "DEFECTIVE": 3,
+    "OUT OF SCOPE": 1
+  },
+  "false_rejection_rate": 0.015,
+  "auto_accept_rate": 0.82,
+  "per_category": {
+    "bottle": {
+      "DEFECTIVE": 0,
+      "NEEDS REVIEW": 0,
+      "NORMAL": 40,
+      "OUT OF SCOPE": 0
+    },
+    "carpet": {
+      "DEFECTIVE": 1,
+      "NEEDS REVIEW": 0,
+      "NORMAL": 39,
+      "OUT OF SCOPE": 0
+    },
+    "hazelnut": {
+      "DEFECTIVE": 2,
+      "NEEDS REVIEW": 0,
+      "NORMAL": 38,
+      "OUT OF SCOPE": 0
+    },
+    "metal_nut": {
+      "DEFECTIVE": 0,
+      "NEEDS REVIEW": 0,
+      "NORMAL": 39,
+      "OUT OF SCOPE": 1
+    },
+    "screw": {
+      "DEFECTIVE": 0,
+      "NEEDS REVIEW": 32,
+      "NORMAL": 8,
+      "OUT OF SCOPE": 0
+    }
+  },
+  "rejected_by": {
+    "classifier": 33,
+    "yolo": 3
+  }
+}

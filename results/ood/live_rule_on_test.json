@@ -1,0 +1,14 @@
+{
+  "defective": {
+    "DEFECTIVE": 76,
+    "NEEDS REVIEW": 9,
+    "NORMAL": 0,
+    "OUT OF SCOPE": 1
+  },
+  "good": {
+    "DEFECTIVE": 0,
+    "NEEDS REVIEW": 2,
+    "NORMAL": 29,
+    "OUT OF SCOPE": 0
+  }
+}

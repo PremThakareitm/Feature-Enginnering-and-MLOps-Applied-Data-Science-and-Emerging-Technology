@@ -73,3 +73,24 @@ Instrument and analysis implemented (dashboard page + `src/eval/trust_survey.py`
 | LIME on every test row | local explanation consumed by consistency rule |
 | Rule-based consistency | transparent and auditable, thresholds in config |
 | MLflow (local file store) | experiment tracking without a server |
+
+## 9. Live-deployment validation (added after the dashboard went online)
+**Problem found:** uploading a normal, non-MVTec object (a screwdriver) was rejected as DEFECTIVE. Testing on 200 *unseen* good MVTec parts (40/category, unused `train/good` images) with the original "classifier OR YOLO" rule gave **17.5 % false rejections – 32 of 40 good screws** (vs 2/31 on the small test split). Files: `results/ood/`.
+
+**Fix 1 – out-of-scope gate** (`src/vision/build_ood_bank.py`, `src/inference.py`). Nearest-neighbour cosine distance of an ImageNet-pretrained YOLOv8n-cls embedding to all 651 training images; threshold = 99th percentile of **validation** distances (0.0156).
+| Gate evaluation | Result |
+|---|---|
+| 200 images of 10 unseen MVTec categories flagged | **200 / 200** (AUROC 1.00) |
+| In-scope test images wrongly flagged | 1 / 117 |
+| User's screwdriver | flagged (distance 0.079 ≈ 5× threshold) |
+First attempt used the fine-tuned classifier's own features: AUROC 0.91, only 35 % detected, screwdriver missed – those features only encode "defect vs normal". Reported for transparency.
+
+**Fix 2 – classifier v2 (failed experiment, kept for the record).** Retrained ResNet-18 with +920 extra good images and rotation augmentation (`src/vision/train_classifier_v2.py`, `results/classifier_v2/metrics.json`): test F1 0.943 (v1 0.965) and **40/40** unseen good screws still rejected; even good screws *seen in training* scored mean P(defect) 0.79. Conclusion: a whole-image classifier cannot resolve screw defects at 224–320 px; v1 is kept.
+
+**Fix 3 – evidence-based live decision rule.** DEFECTIVE only if YOLO localises a defect; classifier-only suspicion → NEEDS REVIEW (never auto-accepted); OUT OF SCOPE from the gate; otherwise NORMAL.
+| Live rule | NORMAL | NEEDS REVIEW | DEFECTIVE | OUT OF SCOPE |
+|---|---|---|---|---|
+| 200 unseen good parts | **164 (82 %)** | 32 (16 %, all screws) | **3 (1.5 %)** | 1 |
+| Test split – 31 good | 29 | 2 | 0 | 0 |
+| Test split – 86 defective | **0 (no defect auto-accepted)** | 9 | 76 | 1 |
+False rejection of good parts drops from 17.5 % to 1.5 % with no defective part auto-accepted. Cost: 16 % of good parts (screws) need a human look – the honest consequence of the validated screw shortcut.

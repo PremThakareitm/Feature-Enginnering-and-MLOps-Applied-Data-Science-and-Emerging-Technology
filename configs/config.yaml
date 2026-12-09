@@ -41,3 +41,13 @@ consistency:            # all thresholds used by src/explain/consistency.py
   proc_defect_prob: 0.65
   proc_normal_prob: 0.35
   poor_seg_iou: 0.30        # YOLO detected but IoU below -> Poor Segmentation
+ood:                      # out-of-scope gate for live uploads (src/vision/build_ood_bank.py)
+  val_percentile: 99      # threshold = this percentile of VALIDATION nearest-neighbour distances
+  n_ood_per_category: 20  # unseen MVTec categories used only to evaluate the gate
+  n_heldout_good: 40      # unused MVTec train/good images per category for live false-rejection check
+classifier_v2:            # retrain after live check showed 80% false rejection of unseen good screws
+  img_size: 224
+  extra_good: true        # add all unused MVTec train/good images (except the live-check hold-out)
+  epochs: 3
+  batch: 32
+  lr: 0.0002

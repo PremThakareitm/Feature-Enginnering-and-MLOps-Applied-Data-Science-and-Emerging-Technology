@@ -12,6 +12,8 @@ ExplainInspect AI looks at a photo of a product (bottle, carpet, hazelnut, metal
 ## Why a product is rejected
 A product is rejected if either image model finds a defect. In the test (117 new photos) the system rejected every truly defective item (**0 defective items let through**) and wrongly rejected **2 of 31** good items. The outline found the fault on 77 of 86 defective items; the other 9 (mostly screws) were rejected without a clear outline.
 
+**For newly uploaded photos** the system gives one of four answers: **NORMAL**, **DEFECTIVE** (only when it can show where the defect is), **NEEDS REVIEW** (it is suspicious but cannot point to a defect – a person checks; this happens mainly for screws), or **OUT OF SCOPE** (it does not recognise the product, e.g. a screwdriver, and refuses to judge). On 200 good parts it had never seen, it accepted 82 %, sent 16 % (screws) to review and wrongly rejected 1.5 %.
+
 ## How the explanations help auditors
 - Each decision comes with a downloadable **audit report**: photo, outline, heat-map, machine readings, the readings that mattered most, the consistency verdict and a recommendation.
 - When photo and machine evidence **agree** (26 test cases – all of them correct), the decision can be accepted with confidence.

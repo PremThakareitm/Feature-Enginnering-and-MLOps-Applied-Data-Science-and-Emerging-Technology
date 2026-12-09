@@ -1,0 +1,28 @@
+{
+  "threshold": 0.015622627921402454,
+  "n_test_in_scope": 117,
+  "in_scope_wrongly_flagged": 1,
+  "n_unseen": 200,
+  "unseen_detected": 200,
+  "unseen_detection_rate": 1.0,
+  "auroc": 1.0,
+  "per_unseen_category": {
+    "cable": 1.0,
+    "capsule": 1.0,
+    "grid": 1.0,
+    "leather": 1.0,
+    "pill": 1.0,
+    "tile": 1.0,
+    "toothbrush": 1.0,
+    "transistor": 1.0,
+    "wood": 1.0,
+    "zipper": 1.0
+  },
+  "user_examples": [
+    {
+      "file": "screwdriver_user_upload.png",
+      "dist": 0.07949817180633545,
+      "flagged": true
+    }
+  ]
+}

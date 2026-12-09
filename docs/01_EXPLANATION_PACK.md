@@ -50,6 +50,9 @@ Permutation importance: vibration, temp_diff, process temperature, tool wear, ro
 ## 3. Consistency of the two views
 Explanation consistency **76.5 %** (26 agree / 34 comparable); 83 of 117 inconclusive. All 26 agreements match ground truth. See `04_EVALUATION_REPORT.md` §5.
 
+## 3b. Live uploads – out-of-scope gate and validated decision rule
+Generic ImageNet embeddings flag 200/200 unseen-product images (AUROC 1.00) and the user's screwdriver; the live rule (DEFECTIVE only with YOLO localisation, classifier-only → NEEDS REVIEW) cuts false rejection on 200 unseen good parts from 17.5 % to 1.5 % with 0 defects auto-accepted on test. Details: `04_EVALUATION_REPORT.md` §9.
+
 ## 4. Trade-offs considered
 | Decision | Chosen | Alternative | Why |
 |---|---|---|---|
@@ -57,4 +60,5 @@ Explanation consistency **76.5 %** (26 agree / 34 comparable); 83 of 117 inconcl
 | SAM prompts | YOLO boxes + GT boxes | automatic mask generator | auto-SAM has no notion of "defect" |
 | Classifier for CAM | ResNet-18 | ViT | CAM well-defined on CNNs, small data |
 | Tabular model | RF/XGBoost by F1 | logistic regression | non-linear interactions, TreeSHAP exact |
-| Decision rule | reject if classifier OR YOLO | AND | auditors prefer no escapes: 0 false acceptances |
+| Offline decision rule | reject if classifier OR YOLO | AND | auditors prefer no escapes: 0 false acceptances |
+| Live decision rule | YOLO → DEFECTIVE, classifier-only → NEEDS REVIEW | OR rule | OR rule rejected 17.5 % of unseen good parts (32/40 screws) |

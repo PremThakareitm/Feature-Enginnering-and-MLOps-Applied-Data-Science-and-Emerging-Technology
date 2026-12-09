@@ -42,4 +42,8 @@
 
 **21. Future work?** Real MES/sensor logs, edge deployment, auditor feedback loop, VisA / MVTec AD 2, drift monitoring.
 
+**23. Your app rejected a screwdriver – why, and what did you do?** It was out of distribution: the models only know 5 products, so anything else looks abnormal. We added an out-of-scope gate (ImageNet embeddings + nearest-neighbour distance, threshold from validation) that flags 200/200 unseen-category images, and validated the live rule on 200 unseen good parts, which revealed the screw false-rejection problem (fixed with the YOLO-localisation rule + NEEDS REVIEW).
+
+**24. Why not just retrain the classifier?** We did (v2, +920 good images, rotation augmentation); it still rejected all unseen good screws – the defects are too small for a whole-image classifier at this resolution. Negative results are reported.
+
 **22. How is user trust measured?** A 4-item, 1–5 Likert survey inside the dashboard (understandability, usefulness, confidence, reliability), analysed with mean, std and Cronbach's α. Only real responses are reported.

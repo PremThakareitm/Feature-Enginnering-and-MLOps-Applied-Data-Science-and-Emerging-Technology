@@ -124,18 +124,31 @@ elif page == "Image Inspection":
             c1.image(out["image"], caption="Original (640×640)", width="stretch")
             c2.image(out["annotated"], caption="YOLO defect mask (red) + boxes (yellow)", width="stretch")
             c3.image(out["cam_overlay"], caption="Grad-CAM attention of the classifier", width="stretch")
+            DEC = {"NORMAL": ("#2e7d32", "Accept – no defect evidence from either model."),
+                   "DEFECTIVE": ("#c62828", "Reject – YOLO localised a defect (location shown in red/yellow)."),
+                   "NEEDS REVIEW": ("#ef6c00", "Not auto-accepted – the classifier suspects a defect but nothing could be localised. "
+                                    "This model is validated as unreliable for screws, so a person should inspect it."),
+                   "OUT OF SCOPE": ("#5b6475", f"Not judged – this does not look like any trained product (bottle, carpet, hazelnut, metal_nut, screw). "
+                                    f"Similarity distance {out['ood_distance']:.3f} > threshold {out['ood_threshold']:.3f}; closest: {out['nearest_category']}.")}
+            col, why = DEC[out["decision"]]
+            st.markdown(f'<div style="background:{col};color:#fff;border-radius:12px;padding:14px 18px;margin:8px 0"><div style="font-size:.8rem;opacity:.85">DECISION</div>'
+                        f'<div style="font-size:1.7rem;font-weight:800">{out["decision"]}</div><div>{html.escape(why)}</div></div>', unsafe_allow_html=True)
             k = st.columns(4)
-            kpi(k[0], "Decision", out["decision"], "reject if classifier OR YOLO")
+            kpi(k[0], "Product match", out["nearest_category"] if not out["out_of_scope"] else "unknown", f"distance {out['ood_distance']:.3f} (≤ {out['ood_threshold']:.3f} = in scope)")
             kpi(k[1], "Classifier confidence", f"{out['cls_prob']:.2f}", "P(defective)")
             kpi(k[2], "YOLO regions", out["n_instances"], f"max conf {out['max_conf']:.2f}")
             kpi(k[3], "Grad-CAM on YOLO region", f"{100*out['cam_on_yolo']:.0f}%", "≥30% = localised evidence")
-            if out["boxes"]:
+            if out["out_of_scope"]:
+                st.info("Model outputs above are shown for transparency only – they are not valid for an unknown product type.")
+            elif out["boxes"]:
                 st.write("**Defect location** (x1, y1, x2, y2 in px at 640×640, confidence):")
                 st.dataframe(pd.DataFrame([b + [c] for b, c in zip(out["boxes"], out["confs"])], columns=["x1", "y1", "x2", "y2", "confidence"]), hide_index=True)
-            if out["decision"] == "DEFECTIVE" and out["n_instances"] and out["cam_on_yolo"] < 0.3:
-                st.warning("Classifier attention is not on the segmented defect – treat as background-bias risk and send to human review.")
-            if out["decision"] == "DEFECTIVE" and not out["n_instances"]:
-                st.warning("Rejected by the classifier but YOLO could not localise a defect – weak location evidence, human review advised.")
+                if out["cam_on_yolo"] < 0.3: st.warning("Classifier attention is not on the segmented defect – background-bias risk; keep this case in the audit sample.")
+            with st.expander("How this decision is made (validated rule)"):
+                st.markdown("1. **Out-of-scope gate** – generic ImageNet features vs. all training images; flagged all 200 images of 10 unseen MVTec products and 1/117 test images.\n"
+                            "2. **DEFECTIVE** only when YOLO localises a defect – precision 1.00 on test; 3 of 200 unseen good parts.\n"
+                            "3. **NEEDS REVIEW** when only the classifier is suspicious – never auto-accepted, never auto-rejected.\n"
+                            "4. **NORMAL** otherwise. Unseen good parts: 82 % accepted, 1.5 % rejected, 16 % review (all screws).")
             st.caption("No process log exists for an uploaded image, so process (SHAP/LIME) evidence and consistency are not available for it.")
     else:
         iid = pick("ii"); rgb = test_img(iid); r = cp.set_index("image_id").loc[iid] if cp is not None else None

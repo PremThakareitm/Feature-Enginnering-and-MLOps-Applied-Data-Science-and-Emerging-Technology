@@ -25,6 +25,9 @@ Source: `src/explain/failure_taxonomy.py` → `results/failures/failure_cases.cs
 | Poor Segmentation | 3 images (secondary label) | YOLO region IoU < 0.30 | irregular boundary | SAM refinement / more epochs |
 | Uncertain Explanation | 31 images | mostly Grad-CAM not on YOLO region | image explanations internally inconsistent | second image, human review |
 
+## Live validation (unseen parts)
+200 unused good MVTec parts through the live path: the old OR rule rejected 35 (32 screws) – a **False Rejection** pattern hidden by the small test split. Under the evidence-based rule: 3 false rejections (YOLO), 32 NEEDS REVIEW (screw classifier shortcut), 1 out-of-scope. A retrained classifier (v2) did not fix screws. See `04_EVALUATION_REPORT.md` §9.
+
 ## Decisions recorded
 - Thresholds fixed in `configs/config.yaml` **before** viewing test results; not tuned on test. A sensitivity table is reported instead (`results/consistency/sensitivity_cam_threshold.csv`).
 - Images can carry several categories; the primary one is used for counting so totals are not double-counted.

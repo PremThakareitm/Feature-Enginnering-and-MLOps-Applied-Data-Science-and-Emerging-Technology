@@ -19,3 +19,4 @@ __pycache__/
 
 .venv/
 venv/
+results/classifier_v2/*.pt
