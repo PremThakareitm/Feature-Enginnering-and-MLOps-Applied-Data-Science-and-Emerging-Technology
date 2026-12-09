@@ -1,0 +1,14 @@
+{
+  "n_defective_test_images": 86,
+  "panel_columns": "original | GT | YOLO | SAM(YOLO box) | SAM(GT box)",
+  "yolo_mean_iou": 0.6690687618411274,
+  "yolo_mean_dice": 0.7533015566107832,
+  "sam_yolo_mean_iou": 0.5800991408104629,
+  "sam_yolo_mean_dice": 0.6749966602053128,
+  "sam_gt_mean_iou": 0.6611167053805025,
+  "sam_gt_mean_dice": 0.7669351079167036,
+  "yolo_mean_ms": 17.50942915114772,
+  "sam_yolo_mean_ms": 503.8721460000011,
+  "sam_gt_mean_ms": 467.2111529069797,
+  "note": "sam_yolo on images where YOLO found no box yields an empty mask (IoU 0): SAM cannot detect on its own."
+}

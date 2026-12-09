@@ -1,0 +1,47 @@
+{
+  "n_test": 117,
+  "agreement": 26,
+  "conflict": 8,
+  "inconclusive": 83,
+  "comparable": 34,
+  "explanation_consistency_pct": 76.47058823529412,
+  "agreement_pct": 22.22222222222222,
+  "conflict_pct": 6.837606837606837,
+  "inconclusive_pct": 70.94017094017094,
+  "by_category": {
+    "bottle": {
+      "AGREEMENT": 7,
+      "CONFLICT": 2,
+      "INCONCLUSIVE": 7
+    },
+    "carpet": {
+      "AGREEMENT": 2,
+      "CONFLICT": 0,
+      "INCONCLUSIVE": 22
+    },
+    "hazelnut": {
+      "AGREEMENT": 6,
+      "CONFLICT": 2,
+      "INCONCLUSIVE": 14
+    },
+    "metal_nut": {
+      "AGREEMENT": 6,
+      "CONFLICT": 4,
+      "INCONCLUSIVE": 13
+    },
+    "screw": {
+      "AGREEMENT": 5,
+      "CONFLICT": 0,
+      "INCONCLUSIVE": 27
+    }
+  },
+  "thresholds": {
+    "img_defect_prob": 0.65,
+    "img_normal_prob": 0.35,
+    "cam_on_segment_min": 0.3,
+    "proc_defect_prob": 0.65,
+    "proc_normal_prob": 0.35,
+    "poor_seg_iou": 0.3
+  },
+  "caveat": "Process logs are SIMULATED; agreement shows two models co-vary, not physical causation."
+}

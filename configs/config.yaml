@@ -1,0 +1,43 @@
+# ExplainInspect AI – central configuration (all paths relative to project root)
+seed: 42
+dataset_root: dataset                # MVTec AD (real)
+ai4i_csv: predictive_maintenance.csv # AI4I 2020 (real, NOT paired with images)
+categories: [bottle, hazelnut, metal_nut, screw, carpet]
+split:
+  ratios: {train: 0.6, val: 0.2, test: 0.2}
+  extra_train_good_per_category: 60  # defect-free images borrowed from MVTec train/good
+outputs:
+  split_csv: data/processed/split.csv
+  yolo_dir: data/processed/yolo
+  process_logs_csv: data/simulated/process_logs.csv
+yolo:
+  imgsz: 640
+  min_component_area_px: 20          # ignore mask specks smaller than this (at original res)
+process_sim:
+  p_signature_defect: 0.70   # P(a defective item shows its process signature) -> rest are process-silent
+  p_spurious_good: 0.05      # P(a good item shows a random process excursion)
+  missing_rate: 0.01         # injected sensor dropouts (to exercise imputation)
+yolo_train:
+  model: yolov8n-seg.pt   # smallest pretrained seg model (COCO); fine-tuned on MVTec defects
+  epochs: 80
+  batch: 16
+  patience: 20
+  conf: 0.25              # inference confidence threshold for image-level "defective"
+gradcam:
+  arch: resnet18          # ImageNet-pretrained, fine-tuned normal(0)/defective(1)
+  img_size: 320
+  epochs: 15
+  batch: 32
+  lr: 0.0003
+  inside_share_ok: 0.40   # >= this share of CAM energy inside GT mask => attends to defect
+  inside_share_bias: 0.15 # <  this share while predicting defective => background bias
+sam:
+  model_type: vit_b
+  checkpoint_url: https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth
+consistency:            # all thresholds used by src/explain/consistency.py
+  img_defect_prob: 0.65     # classifier prob >= -> image says DEFECT (decisive)
+  img_normal_prob: 0.35     # classifier prob <= -> image says NORMAL (decisive)
+  cam_on_segment_min: 0.30  # share of Grad-CAM energy inside YOLO mask (dilated) to call image evidence "localised"
+  proc_defect_prob: 0.65
+  proc_normal_prob: 0.35
+  poor_seg_iou: 0.30        # YOLO detected but IoU below -> Poor Segmentation

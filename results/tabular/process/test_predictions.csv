@@ -1,0 +1,118 @@
+id,y_true,proc_prob,proc_pred,shap_top3,shap_sum_pos
+metal_nut_test_color_019,1,0.33427265,0,"[[""Process temperature (K)"", 0.7316], [""Air temperature (K)"", -0.5809], [""machine_type_M"", -0.4139]]",1.2157966
+metal_nut_test_bent_022,1,0.19022438,0,"[[""Vibration (mm/s)"", 0.9965], [""Process temperature (K)"", -0.9117], [""Air temperature (K)"", -0.3291]]",1.1248511
+hazelnut_test_good_000,0,0.24980941,0,"[[""power (W)"", -0.5492], [""Vibration (mm/s)"", -0.4809], [""Process temperature (K)"", -0.3619]]",0.80240977
+hazelnut_test_hole_015,1,0.2669446,0,"[[""temp_diff (K)"", -0.5043], [""Process temperature (K)"", -0.3528], [""power (W)"", -0.3403]]",0.7071296
+metal_nut_test_flip_005,1,0.98081195,1,"[[""Vibration (mm/s)"", 1.4946], [""power (W)"", 1.2503], [""Tool wear (min)"", 0.9473]]",4.72534
+carpet_test_hole_016,1,0.97236246,1,"[[""Tool wear (min)"", 2.1164], [""wear_x_torque"", 0.599], [""temp_diff (K)"", 0.2439]]",3.6197367
+metal_nut_test_flip_004,1,0.96411926,1,"[[""Vibration (mm/s)"", 2.4383], [""power (W)"", 1.4964], [""temp_diff (K)"", -0.6224]]",4.720689
+metal_nut_test_scratch_012,1,0.40677226,0,"[[""Torque (Nm)"", 0.4163], [""Tool wear (min)"", -0.2938], [""Process temperature (K)"", -0.2262]]",0.74064827
+screw_test_thread_side_006,1,0.96376425,1,"[[""Vibration (mm/s)"", 2.9588], [""Process temperature (K)"", 0.7314], [""machine_type_M"", -0.2544]]",3.9284403
+metal_nut_test_color_010,1,0.19887166,0,"[[""Vibration (mm/s)"", -1.2158], [""Process temperature (K)"", 0.5718], [""Torque (Nm)"", 0.3733]]",1.1773155
+bottle_test_contamination_011,1,0.28372863,0,"[[""Pressure (bar)"", 0.645], [""Air temperature (K)"", -0.6343], [""machine_type_M"", -0.5615]]",1.1443658
+hazelnut_test_crack_016,1,0.99495715,1,"[[""Vibration (mm/s)"", 2.7954], [""power (W)"", 1.7624], [""Torque (Nm)"", 0.5439]]",5.5815964
+screw_test_scratch_neck_023,1,0.79416466,1,"[[""Tool wear (min)"", 1.6448], [""Vibration (mm/s)"", 0.5042], [""power (W)"", -0.4204]]",2.5849524
+screw_test_scratch_neck_009,1,0.2693074,0,"[[""Vibration (mm/s)"", -0.8031], [""wear_x_torque"", 0.5124], [""power (W)"", -0.4623]]",0.9763571
+metal_nut_test_color_021,1,0.872035,1,"[[""Process temperature (K)"", 1.7793], [""Air temperature (K)"", 0.2821], [""Tool wear (min)"", 0.1596]]",2.371223
+carpet_test_thread_008,1,0.99253136,1,"[[""Vibration (mm/s)"", 2.8853], [""power (W)"", 1.3847], [""Torque (Nm)"", 0.4636]]",5.3045588
+bottle_test_broken_large_006,1,0.11280791,0,"[[""Rotational speed (rpm)"", -0.7758], [""Vibration (mm/s)"", -0.3125], [""temp_diff (K)"", -0.2158]]",0.04019241
+screw_test_scratch_neck_019,1,0.9493921,1,"[[""Tool wear (min)"", 2.1015], [""wear_x_torque"", 0.6237], [""Process temperature (K)"", 0.3909]]",3.628812
+hazelnut_test_good_008,0,0.22681879,0,"[[""Process temperature (K)"", 0.5436], [""Air temperature (K)"", -0.3168], [""Tool wear (min)"", -0.3073]]",0.54361445
+screw_test_good_034,0,0.17134048,0,"[[""power (W)"", -0.5401], [""Process temperature (K)"", -0.4973], [""temp_diff (K)"", 0.3437]]",0.6191334
+screw_test_scratch_neck_018,1,0.30885705,0,"[[""Tool wear (min)"", 1.4387], [""Process temperature (K)"", -0.8591], [""Rotational speed (rpm)"", -0.754]]",2.122258
+hazelnut_test_print_003,1,0.8025235,1,"[[""Process temperature (K)"", 0.8817], [""temp_diff (K)"", 0.845], [""Vibration (mm/s)"", -0.4079]]",2.252293
+screw_test_scratch_head_001,1,0.37347993,0,"[[""Process temperature (K)"", 0.3952], [""temp_diff (K)"", 0.2821], [""Tool wear (min)"", -0.2788]]",0.6954494
+screw_test_manipulated_front_015,1,0.9931045,1,"[[""Vibration (mm/s)"", 3.1445], [""power (W)"", 1.3218], [""Torque (Nm)"", 0.4315]]",5.3114758
+screw_test_scratch_head_009,1,0.29535934,0,"[[""Air temperature (K)"", -0.6917], [""Vibration (mm/s)"", -0.3218], [""Tool wear (min)"", 0.297]]",0.8376548
+screw_test_thread_top_003,1,0.6722473,1,"[[""Torque (Nm)"", 0.4134], [""Vibration (mm/s)"", -0.4032], [""Rotational speed (rpm)"", 0.258]]",1.258274
+hazelnut_test_hole_001,1,0.9216502,1,"[[""Vibration (mm/s)"", 2.5736], [""power (W)"", -0.4182], [""Process temperature (K)"", 0.2045]]",3.3542597
+hazelnut_test_good_004,0,0.6192886,1,"[[""Rotational speed (rpm)"", -0.4346], [""power (W)"", 0.398], [""temp_diff (K)"", 0.3164]]",1.3043655
+bottle_test_broken_small_021,1,0.028525548,0,"[[""Vibration (mm/s)"", -1.5275], [""Rotational speed (rpm)"", -0.7202], [""power (W)"", 0.6508]]",0.68179685
+metal_nut_test_good_002,0,0.82865125,1,"[[""power (W)"", 1.3062], [""wear_x_torque"", 0.482], [""Vibration (mm/s)"", -0.4797]]",2.1286907
+bottle_test_contamination_017,1,0.55062884,1,"[[""Pressure (bar)"", 0.6133], [""Process temperature (K)"", 0.5462], [""Air temperature (K)"", 0.4653]]",1.8869236
+screw_test_good_002,0,0.19426553,0,"[[""Vibration (mm/s)"", -0.9757], [""wear_x_torque"", -0.2052], [""Air temperature (K)"", 0.2043]]",0.40420842
+screw_test_scratch_head_004,1,0.95336217,1,"[[""Tool wear (min)"", 2.2205], [""wear_x_torque"", 0.7723], [""Process temperature (K)"", -0.2245]]",3.556187
+screw_test_manipulated_front_021,1,0.9822618,1,"[[""Vibration (mm/s)"", 2.9137], [""power (W)"", 0.9519], [""Air temperature (K)"", -0.4342]]",4.5842547
+metal_nut_test_good_017,0,0.104847305,0,"[[""Vibration (mm/s)"", -0.9051], [""wear_x_torque"", -0.4143], [""Tool wear (min)"", -0.3202]]",0.39608666
+carpet_test_thread_007,1,0.99276793,1,"[[""Vibration (mm/s)"", 2.5988], [""power (W)"", 1.4533], [""Pressure (bar)"", -0.6049]]",5.5407763
+metal_nut_test_good_007,0,0.6804207,1,"[[""Pressure (bar)"", 0.8916], [""Vibration (mm/s)"", -0.8577], [""Process temperature (K)"", 0.8202]]",2.932114
+carpet_test_cut_000,1,0.55087876,1,"[[""power (W)"", -0.3068], [""temp_diff (K)"", 0.2724], [""Tool wear (min)"", 0.2583]]",1.0494709
+screw_test_good_007,0,0.84141517,1,"[[""Vibration (mm/s)"", 1.1013], [""Torque (Nm)"", -0.2505], [""temp_diff (K)"", 0.2504]]",2.1350672
+metal_nut_test_flip_020,1,0.08597541,0,"[[""Vibration (mm/s)"", -1.281], [""power (W)"", -0.3494], [""Air temperature (K)"", -0.293]]",0.29475856
+metal_nut_test_color_005,1,0.20297557,0,"[[""power (W)"", -0.571], [""Rotational speed (rpm)"", -0.4934], [""Tool wear (min)"", -0.3188]]",0.65840507
+carpet_test_metal_contamination_013,1,0.22198132,0,"[[""Vibration (mm/s)"", -1.3193], [""Process temperature (K)"", 0.8919], [""temp_diff (K)"", 0.773]]",2.1225572
+screw_test_thread_side_010,1,0.31964588,0,"[[""Vibration (mm/s)"", 0.6473], [""Torque (Nm)"", -0.6142], [""Pressure (bar)"", -0.3337]]",0.9754516
+bottle_test_good_019,0,0.07074153,0,"[[""Process temperature (K)"", -0.9764], [""Vibration (mm/s)"", -0.5689], [""power (W)"", -0.4778]]",0.41388538
+metal_nut_test_flip_017,1,0.9775483,1,"[[""Vibration (mm/s)"", 1.8643], [""power (W)"", 0.8291], [""Torque (Nm)"", 0.5465]]",4.2332363
+bottle_test_contamination_013,1,0.8513857,1,"[[""Pressure (bar)"", 0.8342], [""Air temperature (K)"", 0.7052], [""Tool wear (min)"", 0.3767]]",2.6280887
+bottle_test_good_001,0,0.0540209,0,"[[""Vibration (mm/s)"", -1.4987], [""Air temperature (K)"", -0.6171], [""power (W)"", -0.3627]]",0.25228274
+bottle_test_good_009,0,0.56529146,1,"[[""Process temperature (K)"", 1.029], [""power (W)"", -0.2516], [""Torque (Nm)"", -0.2377]]",1.3052891
+metal_nut_test_good_001,0,0.7199382,1,"[[""Tool wear (min)"", 0.5103], [""Vibration (mm/s)"", -0.2864], [""Process temperature (K)"", 0.2505]]",1.3833705
+bottle_test_broken_small_019,1,0.98133343,1,"[[""Vibration (mm/s)"", 2.3889], [""power (W)"", 1.5114], [""Process temperature (K)"", -0.815]]",5.178006
+bottle_test_broken_large_010,1,0.9123964,1,"[[""Vibration (mm/s)"", 2.7877], [""temp_diff (K)"", -0.3357], [""Tool wear (min)"", -0.2376]]",3.2544432
+carpet_test_color_012,1,0.5597793,1,"[[""Vibration (mm/s)"", -0.9721], [""Process temperature (K)"", 0.7888], [""temp_diff (K)"", 0.4938]]",1.9007747
+hazelnut_test_cut_015,1,0.9885012,1,"[[""Vibration (mm/s)"", 3.007], [""power (W)"", 1.0943], [""Torque (Nm)"", 0.536]]",4.9040694
+carpet_test_metal_contamination_010,1,0.18740845,0,"[[""Torque (Nm)"", -0.8343], [""Vibration (mm/s)"", -0.7562], [""Rotational speed (rpm)"", -0.655]]",1.3464297
+bottle_test_broken_small_013,1,0.99630463,1,"[[""Vibration (mm/s)"", 2.7631], [""power (W)"", 1.4749], [""wear_x_torque"", 0.3565]]",5.7464004
+bottle_test_good_011,0,0.3097957,0,"[[""power (W)"", -0.6727], [""Vibration (mm/s)"", -0.2699], [""Process temperature (K)"", -0.2471]]",0.6118552
+metal_nut_test_good_009,0,0.23975077,0,"[[""Rotational speed (rpm)"", -0.8022], [""Vibration (mm/s)"", -0.6622], [""Tool wear (min)"", 0.3321]]",0.96402544
+metal_nut_test_scratch_017,1,0.22448128,0,"[[""Rotational speed (rpm)"", -0.448], [""Process temperature (K)"", -0.3099], [""Air temperature (K)"", -0.2304]]",0.33309034
+hazelnut_test_good_021,0,0.88636714,1,"[[""Vibration (mm/s)"", 1.4978], [""power (W)"", 0.341], [""Process temperature (K)"", 0.2585]]",2.647188
+screw_test_scratch_head_019,1,0.18527786,0,"[[""power (W)"", -0.9023], [""Process temperature (K)"", -0.3872], [""Air temperature (K)"", -0.3637]]",0.560778
+carpet_test_good_002,0,0.41391483,0,"[[""power (W)"", -0.4296], [""temp_diff (K)"", 0.3392], [""Tool wear (min)"", -0.2963]]",0.7782871
+hazelnut_test_good_019,0,0.7753167,1,"[[""power (W)"", 0.4697], [""Vibration (mm/s)"", 0.4024], [""Air temperature (K)"", 0.3118]]",1.7818886
+hazelnut_test_crack_002,1,0.93929756,1,"[[""Vibration (mm/s)"", 1.5644], [""power (W)"", 1.4468], [""Air temperature (K)"", 0.5455]]",3.6172607
+carpet_test_good_025,0,0.45167202,0,"[[""Vibration (mm/s)"", 1.3953], [""wear_x_torque"", -0.4793], [""Tool wear (min)"", -0.451]]",1.7227075
+carpet_test_thread_002,1,0.9908626,1,"[[""Vibration (mm/s)"", 3.8458], [""power (W)"", 0.9694], [""Process temperature (K)"", -0.4019]]",5.471709
+screw_test_scratch_neck_011,1,0.91777617,1,"[[""Vibration (mm/s)"", 1.9046], [""Tool wear (min)"", 1.4039], [""power (W)"", -0.7728]]",3.8137362
+hazelnut_test_crack_006,1,0.21470864,0,"[[""Process temperature (K)"", -0.8661], [""Vibration (mm/s)"", -0.3421], [""Tool wear (min)"", -0.3151]]",0.7645512
+bottle_test_contamination_003,1,0.11268694,0,"[[""power (W)"", -0.8778], [""Process temperature (K)"", -0.6912], [""wear_x_torque"", 0.2973]]",0.45156226
+screw_test_good_037,0,0.18211113,0,"[[""Air temperature (K)"", -0.6278], [""Vibration (mm/s)"", -0.3018], [""Process temperature (K)"", -0.2588]]",0.25509077
+screw_test_scratch_head_003,1,0.88809246,1,"[[""Tool wear (min)"", 1.5727], [""power (W)"", -1.0442], [""Air temperature (K)"", 0.5697]]",3.245702
+bottle_test_broken_large_017,1,0.87633455,1,"[[""Vibration (mm/s)"", 3.0298], [""Torque (Nm)"", -0.5812], [""Rotational speed (rpm)"", -0.497]]",3.4395149
+screw_test_thread_top_006,1,0.22314422,0,"[[""Torque (Nm)"", -0.5301], [""Vibration (mm/s)"", -0.3997], [""power (W)"", -0.2468]]",0.45922837
+metal_nut_test_bent_013,1,0.08042738,0,"[[""Vibration (mm/s)"", -0.9807], [""Air temperature (K)"", -0.379], [""temp_diff (K)"", -0.2762]]",0.13918884
+carpet_test_cut_004,1,0.97636795,1,"[[""Vibration (mm/s)"", 3.4283], [""power (W)"", 0.6866], [""temp_diff (K)"", -0.2808]]",4.5212164
+hazelnut_test_cut_014,1,0.22186284,0,"[[""power (W)"", -0.4057], [""Tool wear (min)"", -0.3826], [""Vibration (mm/s)"", -0.3049]]",0.33212072
+screw_test_good_022,0,0.19564712,0,"[[""Process temperature (K)"", -0.3863], [""power (W)"", -0.3097], [""temp_diff (K)"", 0.2864]]",0.42321056
+screw_test_thread_top_011,1,0.16540444,0,"[[""Process temperature (K)"", -0.9932], [""Vibration (mm/s)"", -0.4283], [""temp_diff (K)"", 0.4186]]",0.82438976
+screw_test_good_019,0,0.111315385,0,"[[""power (W)"", -1.0401], [""Process temperature (K)"", -0.9049], [""Tool wear (min)"", -0.3881]]",0.775584
+metal_nut_test_scratch_020,1,0.089618914,0,"[[""Vibration (mm/s)"", -1.0888], [""Air temperature (K)"", -0.7211], [""power (W)"", -0.3716]]",0.36905336
+hazelnut_test_hole_003,1,0.5166226,1,"[[""power (W)"", 1.0], [""Torque (Nm)"", -0.6907], [""Vibration (mm/s)"", -0.4535]]",1.5293331
+hazelnut_test_good_023,0,0.38637793,0,"[[""power (W)"", 1.4603], [""Vibration (mm/s)"", -1.3384], [""wear_x_torque"", -0.3439]]",1.8392005
+carpet_test_good_026,0,0.10472369,0,"[[""Tool wear (min)"", -0.4836], [""Vibration (mm/s)"", -0.4797], [""Process temperature (K)"", -0.3213]]",0.3126098
+carpet_test_color_013,1,0.6452041,1,"[[""Process temperature (K)"", 0.6923], [""temp_diff (K)"", 0.4258], [""Vibration (mm/s)"", -0.3689]]",1.5555434
+metal_nut_test_bent_008,1,0.28440365,0,"[[""power (W)"", 0.5767], [""Torque (Nm)"", -0.5732], [""Vibration (mm/s)"", -0.5636]]",0.8570076
+carpet_test_hole_006,1,0.13619982,0,"[[""Vibration (mm/s)"", -0.9311], [""temp_diff (K)"", -0.6367], [""Torque (Nm)"", -0.3055]]",0.36785004
+carpet_test_hole_015,1,0.38512543,0,"[[""Vibration (mm/s)"", -0.3283], [""power (W)"", -0.249], [""Pressure (bar)"", 0.2248]]",0.5123944
+metal_nut_test_scratch_007,1,0.90452623,1,"[[""Vibration (mm/s)"", 2.7142], [""power (W)"", -0.3424], [""Air temperature (K)"", -0.2233]]",3.1237426
+metal_nut_test_bent_003,1,0.9735578,1,"[[""Vibration (mm/s)"", 2.2052], [""power (W)"", 0.987], [""Torque (Nm)"", 0.2888]]",3.9442084
+hazelnut_test_print_007,1,0.6705162,1,"[[""Process temperature (K)"", 1.6354], [""Rotational speed (rpm)"", -0.6875], [""Vibration (mm/s)"", -0.3673]]",2.2094967
+hazelnut_test_good_037,0,0.10940933,0,"[[""power (W)"", -0.6429], [""Torque (Nm)"", -0.4259], [""Process temperature (K)"", -0.3842]]",0.071161576
+screw_test_manipulated_front_020,1,0.9608836,1,"[[""Vibration (mm/s)"", 3.4905], [""power (W)"", 0.9134], [""Pressure (bar)"", -0.5282]]",4.5893335
+carpet_test_good_011,0,0.19359377,0,"[[""Air temperature (K)"", -0.3084], [""Vibration (mm/s)"", -0.2981], [""temp_diff (K)"", -0.2773]]",0.24089849
+carpet_test_metal_contamination_014,1,0.8054484,1,"[[""Pressure (bar)"", 1.1919], [""temp_diff (K)"", -0.5701], [""Process temperature (K)"", 0.3237]]",2.4404306
+bottle_test_broken_small_009,1,0.95113355,1,"[[""Vibration (mm/s)"", 2.9493], [""temp_diff (K)"", -0.4077], [""Tool wear (min)"", 0.3987]]",3.8837874
+hazelnut_test_cut_001,1,0.5174557,1,"[[""power (W)"", 1.2634], [""Vibration (mm/s)"", -0.6021], [""Rotational speed (rpm)"", -0.5068]]",1.8324242
+screw_test_good_012,0,0.2540082,0,"[[""Tool wear (min)"", -0.321], [""Vibration (mm/s)"", -0.2889], [""power (W)"", 0.2731]]",0.56490254
+screw_test_thread_top_012,1,0.23565963,0,"[[""Vibration (mm/s)"", -0.903], [""temp_diff (K)"", -0.5578], [""Process temperature (K)"", 0.3552]]",0.8690165
+screw_test_good_038,0,0.17463405,0,"[[""Tool wear (min)"", -0.5583], [""Vibration (mm/s)"", -0.4255], [""wear_x_torque"", -0.3649]]",0.67330956
+hazelnut_test_crack_001,1,0.9276709,1,"[[""Vibration (mm/s)"", 2.4634], [""power (W)"", 0.744], [""Torque (Nm)"", -0.5763]]",3.482163
+carpet_test_color_006,1,0.5973312,1,"[[""temp_diff (K)"", 0.8673], [""power (W)"", -0.412], [""Process temperature (K)"", 0.4092]]",1.6799048
+hazelnut_test_good_033,0,0.2990456,0,"[[""power (W)"", -0.6052], [""Vibration (mm/s)"", -0.4146], [""temp_diff (K)"", 0.3662]]",0.629441
+screw_test_thread_side_001,1,0.9841501,1,"[[""Vibration (mm/s)"", 3.2207], [""power (W)"", 1.3374], [""Process temperature (K)"", -0.3397]]",5.100248
+carpet_test_metal_contamination_003,1,0.5871124,1,"[[""power (W)"", 0.5342], [""Pressure (bar)"", 0.511], [""machine_type_M"", -0.4129]]",1.5966861
+bottle_test_broken_large_004,1,0.9810558,1,"[[""Vibration (mm/s)"", 2.8763], [""power (W)"", 1.2323], [""Process temperature (K)"", -0.8666]]",4.9822807
+carpet_test_color_017,1,0.62359947,1,"[[""temp_diff (K)"", 0.4766], [""Tool wear (min)"", -0.3754], [""Vibration (mm/s)"", -0.371]]",1.3928518
+hazelnut_test_cut_016,1,0.9920447,1,"[[""Vibration (mm/s)"", 2.457], [""power (W)"", 1.4049], [""wear_x_torque"", 0.3476]]",5.2804065
+hazelnut_test_print_013,1,0.18526478,0,"[[""Rotational speed (rpm)"", -0.5193], [""power (W)"", -0.5133], [""Tool wear (min)"", -0.2268]]",0.3562591
+metal_nut_test_color_012,1,0.9005304,1,"[[""Process temperature (K)"", 1.5867], [""temp_diff (K)"", 0.6474], [""Tool wear (min)"", -0.3214]]",2.7744575
+screw_test_thread_side_009,1,0.8732699,1,"[[""Vibration (mm/s)"", 1.6023], [""Torque (Nm)"", -0.5717], [""Rotational speed (rpm)"", -0.4041]]",3.1144836
+metal_nut_test_bent_015,1,0.97311145,1,"[[""Vibration (mm/s)"", 2.1206], [""power (W)"", 1.0466], [""Air temperature (K)"", 0.3229]]",4.188115
+carpet_test_good_022,0,0.5894495,1,"[[""Vibration (mm/s)"", 2.019], [""Torque (Nm)"", -0.7041], [""temp_diff (K)"", -0.5604]]",2.7608376
+screw_test_manipulated_front_004,1,0.20050545,0,"[[""Torque (Nm)"", -0.2718], [""Air temperature (K)"", -0.2433], [""Tool wear (min)"", -0.2335]]",0.096792586
+carpet_test_hole_012,1,0.91666293,1,"[[""Tool wear (min)"", 1.6486], [""wear_x_torque"", 0.6591], [""Process temperature (K)"", -0.3924]]",3.1885135
+carpet_test_cut_006,1,0.5252313,1,"[[""Vibration (mm/s)"", 1.2721], [""power (W)"", 0.7702], [""temp_diff (K)"", -0.5411]]",2.0620918
+screw_test_manipulated_front_023,1,0.72568864,1,"[[""power (W)"", 1.371], [""Process temperature (K)"", -0.5404], [""Vibration (mm/s)"", -0.2309]]",1.9911474
+screw_test_thread_top_019,1,0.92280984,1,"[[""Vibration (mm/s)"", 1.2704], [""power (W)"", 1.0618], [""Pressure (bar)"", -0.3183]]",2.8657668
+carpet_test_good_004,0,0.6078018,1,"[[""Vibration (mm/s)"", -0.9891], [""Torque (Nm)"", -0.6795], [""power (W)"", 0.649]]",2.0884404

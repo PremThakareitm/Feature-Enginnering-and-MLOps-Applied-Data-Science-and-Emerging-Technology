@@ -1,0 +1,19 @@
+{
+  "box_mAP50": 0.7411579646188404,
+  "box_mAP50_95": 0.4455123643352213,
+  "mask_mAP50": 0.7435517150506138,
+  "mask_mAP50_95": 0.42852823268744045,
+  "n_test": 117,
+  "tp": 77,
+  "fp": 0,
+  "fn": 9,
+  "tn": 31,
+  "image_precision": 1.0,
+  "image_recall": 0.8953488372093024,
+  "image_f1": 0.9447852760736196,
+  "image_accuracy": 0.9230769230769231,
+  "mean_mask_iou_defective": 0.6690687618411274,
+  "mean_mask_dice_defective": 0.7533015566107832,
+  "mean_infer_ms": 15.779857060320426,
+  "conf_threshold": 0.25
+}

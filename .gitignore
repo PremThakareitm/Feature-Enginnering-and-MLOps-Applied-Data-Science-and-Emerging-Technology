@@ -1,0 +1,18 @@
+# raw / large data (download separately – see README)
+dataset/
+colab_upload/
+ziK1dtLO
+*.zip
+*.pdf
+data/processed/yolo/*
+!data/processed/yolo/images/
+data/processed/yolo/images/*
+!data/processed/yolo/images/test/
+data/processed/yolo/images/test/*.png
+# runtime / caches
+mlruns/
+results/survey/responses.csv
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/

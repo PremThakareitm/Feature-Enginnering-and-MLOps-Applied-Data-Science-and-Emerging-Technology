@@ -1,0 +1,6 @@
+category,Background Bias,Explanation Conflict,False Rejection,Missed Defect,Uncertain Explanation
+bottle,1,2,0,0,6
+carpet,10,0,0,1,11
+hazelnut,10,2,0,1,4
+metal_nut,4,4,0,0,9
+screw,17,0,2,7,1

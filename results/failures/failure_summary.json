@@ -1,0 +1,22 @@
+{
+  "n_test": 117,
+  "n_with_any_failure": 92,
+  "any_category_counts": {
+    "False Acceptance": 0,
+    "Missed Defect": 9,
+    "False Rejection": 2,
+    "Background Bias": 51,
+    "Poor Segmentation": 3,
+    "Explanation Conflict": 8,
+    "Uncertain Explanation": 31
+  },
+  "primary_counts": {
+    "False Acceptance": 0,
+    "Missed Defect": 9,
+    "False Rejection": 2,
+    "Background Bias": 42,
+    "Poor Segmentation": 0,
+    "Explanation Conflict": 8,
+    "Uncertain Explanation": 31
+  }
+}
