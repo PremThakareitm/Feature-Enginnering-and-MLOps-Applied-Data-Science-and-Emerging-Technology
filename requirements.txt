@@ -1,14 +1,17 @@
-# Dashboard / deployment requirements (lightweight – no GPU libs).
-# Full training stack: requirements-train.txt
+# Dashboard + live inference (CPU only). Python 3.11 or 3.12 (NOT 3.13+/3.15: no wheels for some libs).
+--extra-index-url https://download.pytorch.org/whl/cpu
 streamlit>=1.40
-numpy>=1.26
+numpy>=1.26,<2.4
 pandas>=2.2
-opencv-python-headless>=4.9
-scikit-learn==1.7.2
-xgboost==2.1.4
-shap==0.49.1
-matplotlib>=3.8
-joblib>=1.3
+scikit-learn>=1.5,<1.8
+xgboost>=2.0,<3.0          # xgboost 3.x breaks shap TreeExplainer
+shap>=0.46,<0.50
 lime==0.2.0.1
+matplotlib>=3.8
 seaborn>=0.13
+joblib>=1.3
 pyyaml>=6.0
+torch>=2.3
+torchvision>=0.18
+ultralytics>=8.4
+grad-cam>=1.5

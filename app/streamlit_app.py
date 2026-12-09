@@ -108,22 +108,35 @@ elif page == "Image Inspection":
     st.subheader("Inspect a product image")
     mode = st.radio("Source", ["Choose a test image (pre-computed evidence)", "Upload a new image (live inference)"], horizontal=True)
     if mode.startswith("Upload"):
-        up = st.file_uploader("PNG / JPG", type=["png", "jpg", "jpeg"])
-        w = R / "yolo" / "train" / "weights" / "best.pt"
+        st.caption("Runs the saved YOLOv8n-seg and ResNet-18 models on your image (CPU). Best results on images similar to MVTec AD bottle, carpet, hazelnut, metal_nut or screw.")
+        up = st.file_uploader("PNG / JPG (max 20 MB)", type=["png", "jpg", "jpeg"])
         if up:
             arr = cv2.imdecode(np.frombuffer(up.read(), np.uint8), cv2.IMREAD_COLOR)
-            if arr is None: st.error("Could not read this file as an image."); st.stop()
-            rgb = cv2.cvtColor(cv2.resize(arr, (640, 640)), cv2.COLOR_BGR2RGB)
+            if arr is None: st.error("Could not read this file as an image. Please upload a valid PNG/JPG."); st.stop()
             try:
-                from ultralytics import YOLO
-                if not w.exists(): raise FileNotFoundError(w)
-                r = YOLO(str(w)).predict(rgb[..., ::-1], conf=0.25, verbose=False)[0]
-                st.image([rgb, r.plot()[..., ::-1]], caption=["Original", "YOLO segmentation"], width=420)
-                n = 0 if r.boxes is None else len(r.boxes)
-                st.metric("Prediction", "DEFECTIVE" if n else "NORMAL", f"max confidence {float(r.boxes.conf.max()) if n else 0:.2f}")
-                if n: st.write("Defect boxes (x1,y1,x2,y2 px @640):", r.boxes.xyxy.cpu().numpy().round(0).tolist())
+                from src.inference import load_models, predict
+                models_ = st.cache_resource(load_models)()
+                with st.spinner("Running YOLO segmentation, classifier and Grad-CAM…"):
+                    out = predict(cv2.cvtColor(arr, cv2.COLOR_BGR2RGB), *models_)
             except Exception as e:
-                st.error(f"Live inference unavailable ({type(e).__name__}: {e}). Install ultralytics/torch and place weights at {w.relative_to(ROOT)}.")
+                st.error(f"Live inference unavailable ({type(e).__name__}: {e}). Install requirements.txt (torch, ultralytics, grad-cam)."); st.stop()
+            c1, c2, c3 = st.columns(3)
+            c1.image(out["image"], caption="Original (640×640)", width="stretch")
+            c2.image(out["annotated"], caption="YOLO defect mask (red) + boxes (yellow)", width="stretch")
+            c3.image(out["cam_overlay"], caption="Grad-CAM attention of the classifier", width="stretch")
+            k = st.columns(4)
+            kpi(k[0], "Decision", out["decision"], "reject if classifier OR YOLO")
+            kpi(k[1], "Classifier confidence", f"{out['cls_prob']:.2f}", "P(defective)")
+            kpi(k[2], "YOLO regions", out["n_instances"], f"max conf {out['max_conf']:.2f}")
+            kpi(k[3], "Grad-CAM on YOLO region", f"{100*out['cam_on_yolo']:.0f}%", "≥30% = localised evidence")
+            if out["boxes"]:
+                st.write("**Defect location** (x1, y1, x2, y2 in px at 640×640, confidence):")
+                st.dataframe(pd.DataFrame([b + [c] for b, c in zip(out["boxes"], out["confs"])], columns=["x1", "y1", "x2", "y2", "confidence"]), hide_index=True)
+            if out["decision"] == "DEFECTIVE" and out["n_instances"] and out["cam_on_yolo"] < 0.3:
+                st.warning("Classifier attention is not on the segmented defect – treat as background-bias risk and send to human review.")
+            if out["decision"] == "DEFECTIVE" and not out["n_instances"]:
+                st.warning("Rejected by the classifier but YOLO could not localise a defect – weak location evidence, human review advised.")
+            st.caption("No process log exists for an uploaded image, so process (SHAP/LIME) evidence and consistency are not available for it.")
     else:
         iid = pick("ii"); rgb = test_img(iid); r = cp.set_index("image_id").loc[iid] if cp is not None else None
         if rgb is None: missing("test image file")

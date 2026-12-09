@@ -1,5 +1,7 @@
 # ExplainInspect AI
 **Explainable Manufacturing Defect Inspection & Audit System** – B.Tech CSE Sem VII, Case Study 37
+
+**Prem Thakare · Roll No 150096723002** · 🌐 **Live demo: https://featureenginnering.streamlit.app/**
 (Feature Engineering & MLOps · Applied Data Science & Emerging Technologies)
 
 Auditors need reasons, not scores. This project pairs image explanations (YOLO-seg, SAM, Grad-CAM)
@@ -34,6 +36,7 @@ src/vision/                  YOLO train/eval, SAM comparison, ResNet-18 + Grad-C
 src/tabular/                 feature engineering, RF/XGBoost, permutation importance, SHAP, LIME, MLflow
 src/explain/                 explanation-consistency engine, failure taxonomy
 src/eval/trust_survey.py     analysis of real user-trust responses
+src/inference.py             live YOLO + classifier + Grad-CAM inference for uploaded images
 app/streamlit_app.py         8-page audit dashboard (reads results/ only)
 results/                     metrics JSON/CSV, plots, saved models (generated)
 docs/                        dataset inventory, reports, viva material
@@ -42,7 +45,7 @@ colab_upload/                zip used to run the GPU stages on Google Colab
 
 ## Reproduce
 ```bash
-pip install -r requirements-train.txt   # full stack (dashboard only: requirements.txt)
+pip install -r requirements-train.txt   # full stack, Python 3.11/3.12 (dashboard + live inference: requirements.txt)
 python src/data/prepare_split.py          # stratified split -> data/processed/split.csv
 python src/data/masks_to_yolo.py          # YOLO-seg labels  -> data/processed/yolo/
 python src/data/simulate_process_logs.py  # SIMULATED log    -> data/simulated/process_logs.csv

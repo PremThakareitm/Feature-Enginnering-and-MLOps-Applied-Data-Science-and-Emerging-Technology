@@ -1,6 +1,9 @@
 # ExplainInspect AI: Explainable Defect Inspection for Audit
 *B.Tech CSE Semester VII – Case Study 37 – Feature Engineering & MLOps · Applied Data Science & Emerging Technologies*
 
+**Name:** Prem Thakare  **Roll No:** 150096723002  
+**Live app:** https://featureenginnering.streamlit.app/  **Code:** https://github.com/PremThakareitm/Feature-Enginnering-and-MLOps-Applied-Data-Science-and-Emerging-Technology-
+
 ## Abstract
 Manufacturing auditors will not accept a rejection that comes only as a score. This project builds ExplainInspect AI, which pairs explanations of image decisions (YOLOv8 instance segmentation, Segment Anything, Grad-CAM) with explanations of a process-parameter model (SHAP, LIME, permutation importance). A rule-based engine checks whether the two explanations agree, and every error is placed in a failure taxonomy. On 117 held-out MVTec AD images, the ResNet-18 classifier reaches F1 0.965 and YOLOv8n-seg reaches image-level F1 0.945 with mean mask IoU 0.669, and the combined decision rule lets no defective item through. Grad-CAM shows that only 14.6 % of the classifier's attention falls inside the defect (5.3 times chance). For screws this drops to 0.8 %, which points to shortcut learning. Explanation consistency between image and simulated process evidence is 76.5 %, with all agreements correct; conflicts mostly flag defects that left no process trace. Results are served in an eight-page Streamlit audit dashboard.
 

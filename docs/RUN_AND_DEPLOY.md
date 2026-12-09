@@ -1,34 +1,30 @@
 # Run & Deploy Guide (step by step)
 
-## A. Run the dashboard on your Mac (5 minutes)
+## A. Run the dashboard on your Mac
+**Use Python 3.12.** Python 3.13+/3.15 has no ready-made builds of scikit-learn/PyTorch yet, so pip tries to compile them and fails (`metadata-generation-failed … scipy`).
 ```bash
-# 1. get the code
-git clone https://github.com/PremThakareitm/Feature-Enginnering-and-MLOps-Applied-Data-Science-and-Emerging-Technology-.git
-cd Feature-Enginnering-and-MLOps-Applied-Data-Science-and-Emerging-Technology-
-
-# 2. create a clean Python environment (Python 3.11 recommended)
-python3 -m venv .venv
-source .venv/bin/activate            # Windows: .venv\Scripts\activate
-
-# 3. install dashboard requirements
-pip install -r requirements.txt
-
-# 4. start
+brew install python@3.12                       # once
+cd ~/Downloads/Feature_Enginnering_MLOps
+rm -rf .venv                                   # remove the old 3.15 environment
+/opt/homebrew/bin/python3.12 -m venv .venv
+source .venv/bin/activate
+python --version                               # must say 3.12.x
+pip install --upgrade pip
+pip install -r requirements.txt                # includes CPU PyTorch + Ultralytics (~1 GB, 5–10 min)
 streamlit run app/streamlit_app.py
 ```
-Your browser opens at http://localhost:8501. All 9 pages work from the saved results in `results/` – no GPU and no dataset download needed.
-
-**Optional – live inference on uploaded images (page "Image Inspection → Upload"):**
-`pip install ultralytics` (pulls PyTorch). The page loads `results/yolo/train/weights/best.pt`. Without it, the page shows a clear message instead of failing.
+Browser opens at http://localhost:8501. All 9 pages work, including **Image Inspection → Upload a new image** (live YOLO segmentation + classifier + Grad-CAM, ≈0.5 s/image on CPU).
+Next time only: `cd ~/Downloads/Feature_Enginnering_MLOps && source .venv/bin/activate && streamlit run app/streamlit_app.py`
 
 ## B. Deploy online for free (Streamlit Community Cloud)
 1. Go to **https://share.streamlit.io** and sign in with GitHub (account PremThakareitm).
 2. Click **Create app → Deploy a public app from GitHub**.
 3. Repository: `PremThakareitm/Feature-Enginnering-and-MLOps-Applied-Data-Science-and-Emerging-Technology-` · Branch: `main` · Main file path: `app/streamlit_app.py`.
 4. **Advanced settings → Python version 3.11**.
-5. Click **Deploy**. First build takes ~3–5 minutes (it installs `requirements.txt`). You get a public link like `https://<name>.streamlit.app` – put it in your report/README.
+5. Click **Deploy**. First build takes ~5–10 minutes (CPU PyTorch). Live app: **https://featureenginnering.streamlit.app/**
+6. After every `git push` the app redeploys automatically. If it does not, open the app → **Manage app → ⋮ → Reboot app**. Python version is changed in **⋮ → Settings** (choose 3.12; if not offered, delete and re-deploy the app with 3.12).
 
-Notes: the cloud app uses the lightweight `requirements.txt` (no PyTorch), so the upload-live-inference option shows "unavailable" online; every other page works. Survey responses on the cloud are lost when the app restarts – collect the survey from a local run, or download the CSV after each session.
+Notes: `requirements.txt` installs CPU-only PyTorch (via the PyTorch CPU index) and `packages.txt` installs the system libraries OpenCV needs, so live upload inference works online too. Survey responses on the cloud are lost when the app restarts – collect the survey from a local run, or download the CSV after each session.
 
 ## C. Reproduce everything from scratch
 1. **Data**: download MVTec AD from https://www.mvtec.com/company/research/datasets/mvtec-ad (free form) and place categories in `dataset/` (same layout as the original). `predictive_maintenance.csv` (AI4I 2020) is included.
@@ -63,13 +59,14 @@ python src/explain/failure_taxonomy.py
 ## D. Before you submit – checklist
 - [ ] Replace assumed CO2/CO5 wording in `docs/08_CO_MAPPING.md` with your syllabus text.
 - [ ] Collect ≥ 8 real survey responses, run `src/eval/trust_survey.py`, paste results into `docs/04_EVALUATION_REPORT.md` §7.
-- [ ] Add your name/roll number to `docs/05_INTEGRATED_REPORT.md`.
-- [ ] Add the Streamlit Cloud link to README.
 
 ## E. Troubleshooting
 | Problem | Fix |
 |---|---|
+| `metadata-generation-failed … scipy` / sklearn build error | your Python is too new (3.15) – recreate the venv with Python 3.12 (section A) |
+| `zsh: command not found: streamlit` | install failed or venv not active – `source .venv/bin/activate`, then `pip install -r requirements.txt` |
 | `ModuleNotFoundError` | activate the venv, re-run `pip install -r requirements.txt` |
+| Cloud: `libGL.so.1` missing | make sure `packages.txt` is in the repo root and reboot the app |
 | SHAP error `could not convert string to float: '[5E-1]'` | you have xgboost 3.x – `pip install xgboost==2.1.4` |
 | YOLO `np.trapz` error | `pip install -U ultralytics` (≥ 8.4) |
 | Colab "Cannot connect to GPU backend" | free quota used – wait ~24 h or use another Google account |
