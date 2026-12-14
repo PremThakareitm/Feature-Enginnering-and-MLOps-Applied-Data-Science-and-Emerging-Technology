@@ -143,6 +143,19 @@ elif page == "Image Inspection":
                 kpi(k[0], "Damage score", f"{gs['score']:.2f}", f"threshold {gs['threshold']:.2f} ± {gs['band']:.2f}")
                 kpi(k[1], "Product", gs["object"], "typed by you" if gs["object_conf"] is None else "auto-recognised")
                 kpi(k[2], "Most suspicious point", f"x {gs['peak_xy'][0]}, y {gs['peak_xy'][1]}", "px at 640×640")
+                st.subheader("🧠 Why this decision")
+                dmg = ", ".join(f"“{w}” ({v:.2f})" for w, v in gs["top_damage_words"])
+                st.markdown(f"1. Recognised as **{html.escape(gs['object'])}**{conf_txt}.\n"
+                            f"2. Damage score **{gs['score']:.2f}** vs threshold {gs['threshold']:.2f} (± {gs['band']:.2f} uncertain band) ⇒ **{gs['decision']}**.\n"
+                            f"3. Closest damage descriptions: {dmg}. Closest ‘good’ description: “{gs['best_normal_word']}”.\n"
+                            f"4. {gs['hot_area_pct']:.1f}% of the image is above the damage level in the heat-map.")
+                st.subheader("📍 Where")
+                if gs["hot_box"] and gs["decision"] != "NORMAL":
+                    x1, y1, x2, y2 = gs["hot_box"]; c1, c2 = st.columns([1, 2])
+                    c1.image(gs["overlay"][y1:y2 + 1, x1:x2 + 1], caption="Zoom on the most damaged-looking area", width="stretch")
+                    c2.markdown(f"Suspicious area: x {x1}–{x2}, y {y1}–{y2} px (640×640); peak at x {gs['peak_xy'][0]}, y {gs['peak_xy'][1]}.")
+                else:
+                    st.markdown("No area of the image rises clearly above the damage level (the heat-map stays blue).")
                 st.info("This product is outside the 5 MVTec products the specialist models were trained on (bottle, carpet, hazelnut, metal_nut, screw "
                         f"photographed under studio conditions; similarity distance {out['ood_distance']:.3f} > {out['ood_threshold']:.3f}). "
                         "It was screened by a general vision-language model (CLIP ViT-B/32, not fine-tuned).")
@@ -175,10 +188,23 @@ elif page == "Image Inspection":
             kpi(k[3], "Grad-CAM on YOLO region", f"{100*out['cam_on_yolo']:.0f}%", "≥30% = localised evidence")
             if out["out_of_scope"]:
                 st.info("Model outputs above are shown for transparency only – they are not valid for an unknown product type.")
-            elif out["boxes"]:
-                st.write("**Defect location** (x1, y1, x2, y2 in px at 640×640, confidence):")
-                st.dataframe(pd.DataFrame([b + [c] for b, c in zip(out["boxes"], out["confs"])], columns=["x1", "y1", "x2", "y2", "confidence"]), hide_index=True)
-                if out["cam_on_yolo"] < 0.3: st.warning("Classifier attention is not on the segmented defect – background-bias risk; keep this case in the audit sample.")
+            from src.inference import explain
+            why, where = explain(out)
+            st.subheader("🧠 Why this decision")
+            st.markdown("\n".join(f"{i}. {w}" for i, w in enumerate(why, 1)))
+            if not out["out_of_scope"]:
+                st.subheader("📍 Where is the defect")
+                if where:
+                    best = max(where, key=lambda w: w["yolo_confidence"])
+                    c1, c2 = st.columns([1, 2])
+                    x1, y1, x2, y2 = best["x1"], best["y1"], best["x2"], best["y2"]; pad = 40
+                    crop = out["annotated"][max(0, y1 - pad):min(640, y2 + pad), max(0, x1 - pad):min(640, x2 + pad)]
+                    c1.image(crop, caption=f"Zoom on strongest region ({best['position']})", width="stretch")
+                    c2.dataframe(pd.DataFrame(where), hide_index=True, width="stretch")
+                    c2.caption("Coordinates in pixels on the 640×640 image; size = box area as % of the image.")
+                    if out["cam_on_yolo"] < 0.3: st.warning("Classifier attention is not on the segmented defect – background-bias risk; keep this case in the audit sample.")
+                else:
+                    st.info("No defect could be localised. " + ("The classifier is suspicious, so a person should inspect it." if out["decision"] == "NEEDS REVIEW" else "Nothing suspicious was found."))
             with st.expander("How this decision is made (validated rule)"):
                 st.markdown("1. **Out-of-scope gate** – generic ImageNet features vs. all training images; flagged all 200 images of 10 unseen MVTec products and 1/117 test images.\n"
                             "2. **DEFECTIVE** only when YOLO localises a defect – precision 1.00 on test; 3 of 200 unseen good parts.\n"

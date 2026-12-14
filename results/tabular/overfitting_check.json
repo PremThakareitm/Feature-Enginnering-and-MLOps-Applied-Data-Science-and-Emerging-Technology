@@ -1,0 +1,5 @@
+{
+  "note": "Random Forest, same settings as the reported model; 5-fold stratified CV on the training split only (seed 42).",
+  "ai4i":    {"train_f1": 0.996, "test_f1": 0.906, "cv_f1_mean": 0.876, "cv_f1_std": 0.021, "test_accuracy": 0.994, "majority_class_accuracy": 0.967},
+  "process": {"train_f1": 0.991, "test_f1": 0.681, "cv_f1_mean": 0.684, "cv_f1_std": 0.044, "test_accuracy": 0.607, "majority_class_accuracy": 0.265}
+}

@@ -86,6 +86,43 @@ def predict(rgb, yolo, cls, bank=None, conf=0.25, cls_size=CLS_SIZE):
                 ood_threshold=float(bank["threshold"]) if bank is not None else float("nan"),
                 decision=decide(is_ood, len(confs), p))
 
+def _where(box, size=640):
+    """Plain-language position of a box on the 640x640 image, e.g. 'upper-left'."""
+    cx, cy = (box[0] + box[2]) / 2 / size, (box[1] + box[3]) / 2 / size
+    v = "upper" if cy < 1 / 3 else ("lower" if cy > 2 / 3 else "middle")
+    h = "left" if cx < 1 / 3 else ("right" if cx > 2 / 3 else "centre")
+    return "centre" if (v, h) == ("middle", "centre") else f"{v}-{h}"
+
+def explain(o):
+    """WHY (evidence behind the decision) and WHERE (each located defect) for the dashboard."""
+    where = []
+    for i, (b, c) in enumerate(zip(o["boxes"], o["confs"]), 1):
+        area = 100 * (b[2] - b[0]) * (b[3] - b[1]) / 640 ** 2
+        where.append(dict(region=i, position=_where(b), x1=int(b[0]), y1=int(b[1]), x2=int(b[2]), y2=int(b[3]),
+                          size_pct_of_image=round(area, 2), yolo_confidence=round(c, 2)))
+    why = []
+    if o["out_of_scope"]:
+        why.append(f"Product not recognised: similarity distance {o['ood_distance']:.3f} is above the in-scope limit {o['ood_threshold']:.3f} "
+                   f"(closest trained product: {o['nearest_category']}).")
+        return why, where
+    why.append(f"Recognised as **{o['nearest_category']}** (distance {o['ood_distance']:.3f} ≤ {o['ood_threshold']:.3f}), so the specialist models apply.")
+    if o["n_instances"]:
+        best = max(where, key=lambda w: w["yolo_confidence"])
+        why.append(f"YOLO outlined **{o['n_instances']} defect region(s)**; the strongest is in the **{best['position']}** "
+                   f"(confidence {best['yolo_confidence']:.2f}, {best['size_pct_of_image']}% of the image).")
+    else:
+        why.append("YOLO found **no defect region** (no outline above confidence 0.25).")
+    why.append(f"The classifier gives P(defective) = **{o['cls_prob']:.2f}** ({'above' if o['cls_prob'] >= 0.5 else 'below'} 0.5).")
+    if o["n_instances"]:
+        ok = o["cam_on_yolo"] >= 0.3
+        why.append(f"Grad-CAM: **{100 * o['cam_on_yolo']:.0f}%** of the classifier's attention lies on the YOLO region – "
+                   + ("both models point at the same place (consistent evidence)." if ok else "the classifier is looking elsewhere (background-bias risk)."))
+    rule = {"DEFECTIVE": "Rule: a localised defect (YOLO region) ⇒ DEFECTIVE.",
+            "NEEDS REVIEW": "Rule: classifier suspicious but nothing localised ⇒ NEEDS REVIEW (never auto-accepted).",
+            "NORMAL": "Rule: no region and classifier below 0.5 ⇒ NORMAL."}[o["decision"]]
+    why.append(rule)
+    return why, where
+
 def decide(out_of_scope, n_regions, cls_prob):
     """Live decision rule (validated on 200 unseen good parts + the 117-image test split):
     OUT OF SCOPE  product type not learned (OOD gate)

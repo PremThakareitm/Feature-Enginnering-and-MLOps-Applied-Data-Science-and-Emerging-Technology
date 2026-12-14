@@ -76,7 +76,7 @@ class GeneralScreener:
         img = cv2.resize(rgb, (448, 448), interpolation=cv2.INTER_AREA)
         if not obj: obj, obj_conf = self.name(img)
         else: obj_conf = None
-        score = float(self.anomaly(self._img([img]), obj)[0])
+        f_img = self._img([img]); score = float(self.anomaly(f_img, obj)[0])
         if not heatmap: return dict(object=obj, object_conf=obj_conf, score=score)
         heat = np.zeros((448, 448), np.float32); cnt = np.zeros_like(heat); boxes = []
         for win, step in ((224, 112), (160, 72)):                                       # 3x3 + 5x5 windows
@@ -92,5 +92,14 @@ class GeneralScreener:
         big = cv2.resize(hn, (640, 640)); im640 = cv2.resize(rgb, (640, 640), interpolation=cv2.INTER_AREA)
         overlay = cv2.addWeighted(im640, 0.55, cv2.applyColorMap((big * 255).astype(np.uint8), cv2.COLORMAP_JET)[..., ::-1], 0.45, 0)
         yx = np.unravel_index(int(big.argmax()), big.shape)
+        words = [w.format("").strip() for w in ABNORMAL] + [w.format("").strip() for w in NORMAL]
+        tf = self._text([f"a photo of a {w.format(obj)}." for w in ABNORMAL + NORMAL]); sims = (f_img @ tf.T)[0].numpy()
+        order = np.argsort(-sims[:len(ABNORMAL)])[:3]
+        top_damage = [(words[i], float(sims[i])) for i in order]
+        best_normal = words[len(ABNORMAL) + int(np.argmax(sims[len(ABNORMAL):]))]
+        hot = big >= 0.5; hot_pct = float(100 * hot.mean())
+        ys, xs = np.where(hot)
+        hot_box = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())] if hot.any() else None
         return dict(object=obj, object_conf=obj_conf, score=score, threshold=thr, band=band, decision=decision,
+                    top_damage_words=top_damage, best_normal_word=best_normal, hot_area_pct=hot_pct, hot_box=hot_box,
                     heat=big, overlay=overlay, peak_xy=(int(yx[1]), int(yx[0])), calib=self.calib)
