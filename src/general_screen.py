@@ -84,8 +84,10 @@ class GeneralScreener:
                 for x in range(0, 448 - win + 1, step): boxes.append((x, y, win))
         s = self.anomaly(self._img([img[y:y + w, x:x + w] for x, y, w in boxes]), obj)
         for (x, y, w), v in zip(boxes, s): heat[y:y + w, x:x + w] += v; cnt[y:y + w, x:x + w] += 1
-        heat = heat / np.maximum(cnt, 1); hn = (heat - heat.min()) / (np.ptp(heat) + 1e-8)
-        thr, band = self.calib["threshold"], self.calib["uncertain_band"]
+        heat = heat / np.maximum(cnt, 1)
+        thr0 = self.calib["threshold"]
+        hn = np.clip((heat - (thr0 - 0.25)) / (1 - (thr0 - 0.25)), 0, 1)   # absolute scale: blue = below threshold, red = clearly damaged
+        thr, band = thr0, self.calib["uncertain_band"]
         decision = "DEFECTIVE" if score >= thr + band else ("NORMAL" if score < thr - band else "UNCERTAIN")
         big = cv2.resize(hn, (640, 640)); im640 = cv2.resize(rgb, (640, 640), interpolation=cv2.INTER_AREA)
         overlay = cv2.addWeighted(im640, 0.55, cv2.applyColorMap((big * 255).astype(np.uint8), cv2.COLORMAP_JET)[..., ::-1], 0.45, 0)

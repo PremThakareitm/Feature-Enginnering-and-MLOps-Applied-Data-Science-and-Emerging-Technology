@@ -30,6 +30,9 @@ agree, and sorts every error into a failure taxonomy. Results are shown in a Str
 ## Deliverables
 [Explanation Pack](docs/01_EXPLANATION_PACK.md) · [Failure Taxonomy](docs/02_FAILURE_TAXONOMY.md) · [Stakeholder Summary](docs/03_STAKEHOLDER_SUMMARY.md) · [Evaluation Report](docs/04_EVALUATION_REPORT.md) · [Integrated Report](docs/05_INTEGRATED_REPORT.md) · [Viva Q&A](docs/06_VIVA_QA.md) · [10-min presentation](docs/07_PRESENTATION_10MIN.md) · [CO mapping](docs/08_CO_MAPPING.md) · [Trust survey](docs/USER_TRUST_SURVEY.md) · [Dataset inventory](docs/DATASET_INVENTORY.md) · [Colab runbook](docs/COLAB.md) · [**Run & deploy guide**](docs/RUN_AND_DEPLOY.md)
 
+## Notebook
+`ExplainInspect_AI_Pipeline.ipynb` runs the whole pipeline end to end on CPU with saved outputs (GPU training steps shown behind `RUN_GPU_STEPS = False`, their saved results loaded).
+
 ## Repository layout
 ```
 configs/config.yaml          all seeds, paths, thresholds
